@@ -1,0 +1,16 @@
+# secrets and local data - never commit
+.env
+teams_webhooks.json
+base_schema.txt
+roster_dump.json
+approval_check.txt
+write_check.txt
+*.log
+*.log.*
+*.bak*
+_exports/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
