@@ -1,10 +1,57 @@
 # Lark Helpdesk Bot
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)
+![Tests: 300 passing](https://img.shields.io/badge/tests-300%20passing-brightgreen.svg)
+![No server needed](https://img.shields.io/badge/server-not%20needed-orange.svg)
+
+**Turn `@mentions` in Lark (Feishu) and Microsoft Teams group chats into tracked tickets:
+routed to whoever is online, timed against SLAs, and reported every week. No server, no
+database, no paid helpdesk licence.**
+
 A Zendesk-style helpdesk that lives inside **Lark (Feishu)**, built for a trading-support
 team that answers inquiries from Sales and broker back-office teams across Lark and
 Microsoft Teams. Every inquiry becomes a numbered ticket in **Lark Base**, is routed to an
 available agent, and is timed against first-response and resolution SLAs, so weekly and
 monthly management reports build themselves.
+
+### Highlights
+
+| | |
+|---|---|
+| 🛎️ **Intake from anywhere** | `@mention` the bot in any Lark group, use a pinned form card, DM it, or post in Teams (via Power Automate) |
+| 🎯 **Smart routing** | Agents go Online / Break / Offline from a card; tickets go to whoever is online, max 3 each, the rest queue |
+| ⏱️ **SLA timers** | First response and resolution, counted in working hours only, paused while waiting on another team |
+| 🏷️ **Auto categories** | English and Chinese keyword rules sort every inquiry, agents can correct them from the card |
+| 📅 **Team ops built in** | Shift roster from a sheet, shift reminders, daily attendance and adherence % |
+| 📊 **Reports for free** | Everything lands in Lark Base, so dashboards and the weekly report need no extra tools |
+| 🔌 **No server** | Dials out to Lark over a persistent connection: any always-on PC can run it |
+
+### How it flows
+
+```mermaid
+flowchart LR
+    A["Sales @mention in a Lark group"] --> B["Bot"]
+    T["Teams message (Power Automate)"] --> B
+    B --> C["Ticket in Lark Base"]
+    C --> D{"Agent online?"}
+    D -- yes --> E["Ticket card to the agent"]
+    D -- no --> Q["Queue"]
+    Q --> E
+    E --> F["Agent replies in the thread"]
+    F --> G["SLA + resolution recorded"]
+    G --> H["Dashboard and weekly report"]
+```
+
+**Jump to:** [What it does](#what-it-does) · [Configure](#configure) · [Run](#run) ·
+[Lark app setup](#lark-app-setup-developer-console) · [Teams via Power Automate](#microsoft-teams-via-power-automate)
+
+### 中文简介
+
+在**飞书 / Lark** 群里 @机器人 的咨询，自动变成编号工单，写入**多维表格（Lark Base）**，
+分派给在线客服，按工作时间计算首次响应和解决时长（SLA），每周自动生成管理报告。
+支持 Microsoft Teams（通过 Power Automate）、排班表、班次提醒和出勤统计。
+纯 Python 标准库，无需服务器或数据库。如果对你有帮助，欢迎点个 ⭐ Star！
 
 Created by **Jack Lee**.
 
@@ -153,3 +200,9 @@ tests/test_ws_client.py persistent connection adapter tests
 helpdesk/ws_client.py  persistent connection (no public URL needed)
 helpdesk/report.py     weekly management report
 ```
+
+## Contributing
+
+Issues and pull requests are welcome. If you run it for your own team, I'd love to hear how
+it went: open an issue or start a discussion. If this project saves you time, please give it
+a ⭐ so other Lark / Feishu teams can find it.
