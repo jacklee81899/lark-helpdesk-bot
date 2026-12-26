@@ -1,7 +1,7 @@
 """
 Lark Approval requests as helpdesk tickets.
 
-Showcase Account, MT Live Test Account, VIP Swap-Free and BlackArrow License
+Showcase Account, MT Live Test Account, VIP Swap-Free and Partner License
 approvals that reach the team (to do, or CC'd) become rows in the same
 Inquiries table, with the same ticket card, queue, working hours and On Hold
 rule as any other inquiry. Only three things differ:
@@ -260,7 +260,7 @@ class ApprovalSync:
             F["reopen_count"]: 0,
             F["agent_reply_count"]: 0,
             F["approval_type"]: kind,
-            F["ba_request_type"]: ba_request_type(rows) if kind == "BlackArrow License" else None,
+            F["ba_request_type"]: ba_request_type(rows) if kind == "Partner License" else None,
             F["approval_notice"]: notice,
             F["approval_code"]: code,
             F["approval_status"]: STATUS.get((inst.get("status") or "").upper(), "Pending"),

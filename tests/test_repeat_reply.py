@@ -19,7 +19,7 @@ def _ticket(store, created, status="Pending"):
     return store.create_ticket({
         F["question"]: "Trading Support EN please clear", F["status"]: status,
         F["source"]: "Teams", F["created_at"]: created, F["message_id"]: ROOT,
-        F["requester_name"]: "Bety Getachew",
+        F["requester_name"]: "Robin Hale",
         F["chat_link"]: {"link": LINK, "text": "Open Teams message"}})
 
 
@@ -37,7 +37,7 @@ def test_a_merged_repeat_never_takes_a_reply(env):
     assert repeat["record_id"] not in store.tables["tickets"]
     _reply(store, "Agent 1", T0 + 7 * MIN)
     eng.drain_teams_replies()
-    _reply(store, "Bety Getachew", T0 + 40 * MIN)
+    _reply(store, "Robin Hale", T0 + 40 * MIN)
     _reply(store, "Agent 1", T0 + 41 * MIN)
     eng.drain_teams_replies()
     assert fields(store, first)[F["first_responder"]] == "Agent 1"
@@ -47,10 +47,10 @@ def test_a_merged_repeat_never_takes_a_reply(env):
 def test_support_reply_beats_an_earlier_outsider_in_the_same_batch(env):
     eng, store, msg, advance, ask, _ = env
     t = _ticket(store, T0)
-    _reply(store, "Bety Getachew", T0 + 5 * MIN)
+    _reply(store, "Robin Hale", T0 + 5 * MIN)
     _reply(store, "Someone Else", T0 + 6 * MIN)
     _reply(store, "Agent 2", T0 + 7 * MIN)
-    _reply(store, "Bety Getachew", T0 + 8 * MIN)
+    _reply(store, "Robin Hale", T0 + 8 * MIN)
     eng.drain_teams_replies()
     f = fields(store, t)
     assert f[F["first_responder"]] == "Agent 2"
@@ -71,7 +71,7 @@ def test_repair_clears_a_reply_already_on_a_merged_repeat(env):
     rep = _ticket(store, T0, status=S.NOT_INQUIRY)
     store.update_ticket(rep["record_id"], {
         F["close_reason"]: "Repeat tag within 30 min of TS-00083",
-        F["first_responder"]: "Bety Getachew (Other team)",
+        F["first_responder"]: "Robin Hale (Other team)",
         F["first_reply_at"]: T0 + 38 * MIN})
     assert eng.clear_repeat_replies(store.all_tickets())
     f = fields(store, rep)

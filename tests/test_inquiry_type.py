@@ -19,7 +19,7 @@ def test_only_two_types():
 
 def test_old_sales_label_is_corrected(env):
     eng, store, msg, advance, ask, _ = env
-    r = store.create_ticket({F["question"]: "hi", F["group_name"]: "B-CG - EN - Trading Related",
+    r = store.create_ticket({F["question"]: "hi", F["group_name"]: "B-Broker G - EN - Trading Related",
                              F["inquiry_type"]: "Sales", F["status"]: S.RESOLVED,
                              F["created_at"]: 1})
     eng.fill_blanks(store.all_tickets())

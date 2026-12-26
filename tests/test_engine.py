@@ -56,12 +56,12 @@ def env(monkeypatch):
 
     _seq = itertools.count(1)
 
-    def ask(text="Please check IB 959312", n=1):
+    def ask(text="Please check IB 100312", n=1):
         # A distinct requester per inquiry: repeat tags from ONE person are
         # deliberately folded into one ticket (see test_dedupe.py), which is
         # not what these tests are exercising.
         return [eng.new_inquiry(question=f"{text} #{i}", requester_id=f"ou_sales{next(_seq)}",
-                                requester_name=f"Seren {next(_seq)}",
+                                requester_name=f"Sasha {next(_seq)}",
                                 chat_id="oc_sales", group_name="Sales group",
                                 message_id=f"om_q{clock['t']}_{i}")
                 for i in range(n)]
@@ -80,10 +80,10 @@ def fields(store, rec):
 # ------------------------------------------------------------------ classifier
 @pytest.mark.parametrize("text,cat", [
     ("I would like to have the BA application status", "BA"),
-    ("client applied for BlackArrow license, any update?", "BA"),
-    ("Black Arrow licence approved?", "BA"),
+    ("client applied for Partner license, any update?", "BA"),
+    ("Partner licence approved?", "BA"),
     ("why this have so much slippage on XAUUSD", "Slippage"),
-    ("rebate for IB 959312 is showing a negative balance", "Negative Balance"),
+    ("rebate for IB 100312 is showing a negative balance", "Negative Balance"),
     ("client cannot close the order, it says off quotes", "Order Failed"),
     ("Order failed with invalid volume", "Order Failed"),
     ("Is there server maintenance this weekend?", "Maintenance"),
@@ -98,7 +98,7 @@ def test_classifier(text, cat):
 
 
 def test_secondary_categories_kept():
-    main, all_cats = classify("rebate for IB 959312 is showing a negative balance")
+    main, all_cats = classify("rebate for IB 100312 is showing a negative balance")
     assert main == "Negative Balance" and "IB" in all_cats
 
 
@@ -590,7 +590,7 @@ def test_support_staff_are_recognised_by_name():
     from helpdesk.engine import Engine
     assert Engine.is_support_staff("Grace Ho")
     assert Engine.is_support_staff("  sam teo ")
-    assert not Engine.is_support_staff("Georgia Kyprianou")
+    assert not Engine.is_support_staff("Gina Knight")
     assert not Engine.is_support_staff("")
     assert not Engine.is_support_staff(None)
 
@@ -625,7 +625,7 @@ def test_a_support_follow_up_row_is_closed_not_queued(env):
 def test_a_real_sales_row_is_still_adopted(env):
     eng, store, msg, advance, ask, _ = env
     row = store.create_ticket({F["question"]: "Client has slippage on EURUSD",
-                               F["requester_name"]: "Jose Tom"})
+                               F["requester_name"]: "Joe Thomas"})
     eng.adopt_unprocessed()
     f = fields(store, row)
     assert f[F["status"]] == S.PENDING

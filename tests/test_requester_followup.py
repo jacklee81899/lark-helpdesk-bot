@@ -78,7 +78,7 @@ def test_a_different_person_tagging_later_is_still_a_new_inquiry(env):
     first = _teams_row(store, clock["t"])
     _answer_and_resolve(eng, store, first)
     advance(120)
-    other = _teams_row(store, clock["t"], who="Carla Faria", mid="1794399999998")
+    other = _teams_row(store, clock["t"], who="Carol Frost", mid="1794399999998")
     eng.merge_repeat_tags()
     assert fields(store, other)[F["status"]] == S.PENDING
 
@@ -96,7 +96,7 @@ def test_after_the_ticket_closes_a_new_tag_is_a_new_inquiry(env):
 def test_lark_thread_reply_after_resolve_reopens_and_resends_card(env):
     eng, store, msg, advance, ask, clock = env
     _online(eng)
-    rec = ask("Kindly clear the NB from MT 11064520")[0]
+    rec = ask("Kindly clear the NB from MT 10000520")[0]
     t = store.get_ticket(rec["record_id"])
     assignee = t["fields"][F["assignee_id"]]
     eng.agent_reply(t, assignee, "Done", via_dm=True)
@@ -136,16 +136,16 @@ def test_on_hold_follow_up_stays_on_hold_pings_agent_and_shows_under_reply(env):
 def test_conversation_orders_by_time():
     from helpdesk.cards import _conversation
     out = _conversation("[11/30 13:21] Alex Tan: under review",
-                        "[11/30 13:22] Bety Getachew: urgent\n[11/30 13:10] Bety Getachew: hello")
+                        "[11/30 13:22] Robin Hale: urgent\n[11/30 13:10] Robin Hale: hello")
     assert out.index("hello") < out.index("under review") < out.index("urgent")
     assert _conversation("[11/30 13:21] Jack: hi", "") == ""
 
 
 def test_split_teams_reply_body():
     from helpdesk.engine import split_teams_reply
-    assert split_teams_reply("Bety Getachew") == ("Bety Getachew", "")
-    assert split_teams_reply("Bety Getachew || <p>it&#39;s urgent please</p>") == \
-        ("Bety Getachew", "it's urgent please")
+    assert split_teams_reply("Robin Hale") == ("Robin Hale", "")
+    assert split_teams_reply("Robin Hale || <p>it&#39;s urgent please</p>") == \
+        ("Robin Hale", "it's urgent please")
     assert split_teams_reply("Danny Goh\nHi, please wait a moment.") == \
         ("Danny Goh", "Hi, please wait a moment.")
 
@@ -153,19 +153,19 @@ def test_split_teams_reply_body():
 def test_teams_reply_text_shows_on_the_card(env):
     eng, store, msg, advance, ask, clock = env
     _online(eng)
-    rec = _teams_row(store, clock["t"], who="Bety Getachew")
+    rec = _teams_row(store, clock["t"], who="Robin Hale")
     store.update_ticket(rec["record_id"], {F["assignee_id"]: "ou_a1",
                                            F["assignee"]: [{"id": "ou_a1"}]})
     eng.agent_reply(store.get_ticket(rec["record_id"]), "ou_a1", "Under review", via_dm=True)
     eng.hold(rec["record_id"], "ou_a1")
     advance(1)
     store.add_teams_reply({RF["thread_key"]: ROOT,
-                           RF["responder"]: "Bety Getachew || it's urgent please",
+                           RF["responder"]: "Robin Hale || it's urgent please",
                            RF["reply_at"]: clock["t"]})
     eng.drain_teams_replies()
     f = fields(store, rec)
     assert f[F["status"]] == S.ON_HOLD
-    assert "Bety Getachew: it's urgent please" in f[F["follow_ups"]]
+    assert "Robin Hale: it's urgent please" in f[F["follow_ups"]]
     advance(1)
     store.add_teams_reply({RF["thread_key"]: ROOT,
                            RF["responder"]: "Agent 1 || Risk is checking now",

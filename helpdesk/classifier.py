@@ -58,8 +58,7 @@ RULES = {
         (r"\bba\b", 3),
         (r"\bb\.a\.?\b", 3),
         (r"ba\s+(application|status|account|request|licen[cs]e)", 3),
-        (r"black\s*-?\s*arrow", 3),           # BA = BlackArrow license
-        (r"blackarrow\s+licen[cs]e", 2),
+        (r"partner\s+licen[cs]e", 3),          # BA = partner license
     ],
     "IB": [
         (r"\bib\b|\bibs\b", 3),

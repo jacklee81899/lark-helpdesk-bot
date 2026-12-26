@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)
-![Tests: 300 passing](https://img.shields.io/badge/tests-300%20passing-brightgreen.svg)
+[![tests](https://github.com/jacklee81899/lark-helpdesk-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/jacklee81899/lark-helpdesk-bot/actions/workflows/tests.yml)
 ![No server needed](https://img.shields.io/badge/server-not%20needed-orange.svg)
 
 **Turn `@mentions` in Lark (Feishu) and Microsoft Teams group chats into tracked tickets:

@@ -118,8 +118,8 @@ def test_a_day_removed_from_the_sheet_is_removed_from_the_roster():
     _sync(store)
     before = len(store._all("roster"))
     from helpdesk.store import person
-    store.write_roster("ou_jun|2026-11-04x", {}, {})            # hand-made key: kept
-    extra = store.write_roster("ou_jun|2026-11-09", {F["roster_agent"]: person("ou_jun")}, {})
+    store.write_roster("ou_ben|2026-11-04x", {}, {})            # hand-made key: kept
+    extra = store.write_roster("ou_ben|2026-11-09", {F["roster_agent"]: person("ou_ben")}, {})
     out = _sync(store)
     assert out["removed"] == 1
     assert extra["record_id"] not in store.tables["roster"]
@@ -130,9 +130,9 @@ def test_shifts_after_a_resignation_are_dropped(monkeypatch):
     store = MemoryStore()
     monkeypatch.setattr(config, "RESIGNED", {"chris wong": "2026-11-05"})
     _sync(store)
-    kah = [r["fields"] for r in store._all("roster")
-           if r["fields"][F["roster_agent"]][0]["id"] == "ou_kah"]
-    assert sorted(f[F["roster_key"]] for f in kah) == ["ou_kah|2026-11-04", "ou_kah|2026-11-05"]
+    chris = [r["fields"] for r in store._all("roster")
+           if r["fields"][F["roster_agent"]][0]["id"] == "ou_chris"]
+    assert sorted(f[F["roster_key"]] for f in chris) == ["ou_chris|2026-11-04", "ou_chris|2026-11-05"]
 
 
 def test_a_failed_tab_deletes_nothing():
@@ -165,7 +165,7 @@ def test_a_test_ticket_answered_by_its_own_agent_keeps_the_reply(env):
     eng.label_responders([store.get_ticket(r["record_id"])])
     assert fields(store, r)[F["first_reply_at"]]
     # a Sales requester chasing their own thread is still not a reply
-    r2 = store.create_ticket({F["question"]: "check 456", F["requester_name"]: "Seren",
-                              F["first_responder"]: "Seren", F["first_reply_at"]: now_ms()})
+    r2 = store.create_ticket({F["question"]: "check 456", F["requester_name"]: "Sasha",
+                              F["first_responder"]: "Sasha", F["first_reply_at"]: now_ms()})
     eng.label_responders([store.get_ticket(r2["record_id"])])
     assert not fields(store, r2).get(F["first_reply_at"])

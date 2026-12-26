@@ -19,7 +19,7 @@ def test_an_at_mention_still_counts():
 
 def test_ordinary_chatter_is_ignored():
     assert not addressed_to_us("Thank you for your assistance.")
-    assert not addressed_to_us("Amin NematpourM / Omid Kazemi / CG Risk")
+    assert not addressed_to_us("Adam NorthG / Omid Kazemi / CG Risk")
     assert not addressed_to_us("the client is unable to withdraw funds")
     assert not addressed_to_us("")
     assert not addressed_to_us(None)

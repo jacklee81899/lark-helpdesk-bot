@@ -22,7 +22,7 @@ def sample_message_event():
     return Obj(
         header=Obj(event_id="evt_1", event_type="im.message.receive_v1"),
         event=Obj(
-            sender=Obj(sender_type="user", sender_id=Obj(open_id="ou_jack")),
+            sender=Obj(sender_type="user", sender_id=Obj(open_id="ou_alex")),
             message=Obj(message_id="om_1", chat_id="oc_test", chat_type="group",
                         message_type="text", content='{"text":"@bot check IB 123"}',
                         root_id=None, parent_id=None, create_time="1795512000000",
@@ -34,7 +34,7 @@ def sample_message_event():
 def test_to_dict_rebuilds_the_event_json():
     event, event_id = ws_client._split(sample_message_event())
     assert event_id == "evt_1"
-    assert event["sender"]["sender_id"]["open_id"] == "ou_jack"
+    assert event["sender"]["sender_id"]["open_id"] == "ou_alex"
     assert event["message"]["chat_id"] == "oc_test"
     assert event["message"]["mentions"][0]["id"]["open_id"] == "ou_bot"
     assert event["message"]["root_id"] is None

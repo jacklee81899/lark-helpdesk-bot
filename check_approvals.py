@@ -13,7 +13,7 @@ from helpdesk.lark import LarkClient
 from helpdesk.store import BaseStore, person_id
 
 FORMS = ("showcase account", "live test account", "swap-free", "swap free",
-         "blackarrow", "black arrow")
+         "partner license", "partner licence")
 out = open("approval_check.txt", "w", encoding="utf-8")
 
 
