@@ -27,7 +27,7 @@ names = {"ou_a1": "Agent 1", "ou_a2": "Agent 2"}
 agent_name = lambda oid: names.get(oid, oid)
 
 
-def tk(created, category="IB", requester="Seren", frt=None, res=None, responder="ou_a1", assignee="ou_a1"):
+def tk(created, category="IB", requester="Sasha", frt=None, res=None, responder="ou_a1", assignee="ou_a1"):
     return {"fields": {F["created_at"]: created, F["category"]: category, F["requester_name"]: requester,
                        F["first_reply_min"]: frt, F["res_sla"]: res,
                        F["first_responder"]: responder, F["assignee_id"]: assignee}}
@@ -35,8 +35,8 @@ def tk(created, category="IB", requester="Seren", frt=None, res=None, responder=
 
 def test_totals_categories_and_sla():
     tickets = [
-        tk(WEEK_START + DAY, "IB", "Seren", frt=10, res="Met"),
-        tk(WEEK_START + 2 * DAY, "PAMM", "Seren", frt=45, res="Breached"),
+        tk(WEEK_START + DAY, "IB", "Sasha", frt=10, res="Met"),
+        tk(WEEK_START + 2 * DAY, "PAMM", "Sasha", frt=45, res="Breached"),
         tk(WEEK_START + 3 * DAY, "IB", "Kai", frt=None, res=None),
         tk(WEEK_START - DAY, "IB", "Old", frt=5, res="Met"),       # outside the week
         tk(WEEK_END + DAY, "IB", "Future", frt=5, res="Met"),      # outside the week
@@ -46,7 +46,7 @@ def test_totals_categories_and_sla():
     assert "• IB: 2" in text and "• PAMM: 1" in text
     assert "First response SLA (30 min): 50% met (1 met, 1 breached, 1 no reply yet)" in text
     assert "Resolution SLA: 50% met (1 met, 1 breached, 1 still open)" in text
-    assert "• Seren (2)" in text
+    assert "• Sasha (2)" in text
     assert "Old" not in text and "Future" not in text
 
 
@@ -67,7 +67,7 @@ def test_per_agent_uses_first_responder_then_assignee():
 @pytest.fixture
 def eng(monkeypatch):
     monkeypatch.setattr(config, "REPORT_CHAT_IDS", ["oc_mgmt"])
-    monkeypatch.setattr(config, "REPORT_USER_OPEN_IDS", ["ou_jack"])
+    monkeypatch.setattr(config, "REPORT_USER_OPEN_IDS", ["ou_alex"])
     clock = {"t": ms(2026, 11, 24, 10)}
     timeutil.set_clock(lambda: clock["t"])
     store, msg = MemoryStore(), FakeMsg()

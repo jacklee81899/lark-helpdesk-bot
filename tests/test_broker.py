@@ -31,7 +31,7 @@ def test_sales_groups_are_not_mistaken_for_broker():
 
 def test_new_ticket_is_tagged_with_its_side_of_the_house(env):
     eng, store, msg, advance, ask, clock = env
-    rec = eng.new_inquiry(question="client cannot withdraw", requester_id="ou_dp",
+    rec = eng.new_inquiry(question="client cannot withdraw", requester_id="ou_other",
                           requester_name="Nadia", chat_id="oc_dp",
                           group_name="Broker Back Office Broker F", message_id="om_dp1")
     assert fields(store, rec)[F["inquiry_type"]] == "Broker Back Office"

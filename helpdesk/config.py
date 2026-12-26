@@ -425,13 +425,13 @@ APPROVAL_FORMS = [
     ("live test account", "MT Live Test Account"),
     ("swap-free", "VIP Swap-Free"),
     ("swap free", "VIP Swap-Free"),
-    ("blackarrow", "BlackArrow License"),
-    ("black arrow", "BlackArrow License"),
+    ("partner license", "Partner License"),
+    ("partner licence", "Partner License"),
 ]
 APPROVAL_TYPES = ["Showcase Account", "MT Live Test Account", "VIP Swap-Free",
-                  "BlackArrow License"]
-# Category written on approval tickets. BlackArrow goes into the existing BA.
-APPROVAL_CATEGORY = {"BlackArrow License": "BA"}
+                  "Partner License"]
+# Category written on approval tickets: partner licences are filed under BA.
+APPROVAL_CATEGORY = {"Partner License": "BA"}
 APPROVAL_INQUIRY_TYPE = _env("APPROVAL_INQUIRY_TYPE", "Broker Back Office")
 APPROVAL_NOTICES = ["Awaiting attention", "CC'd"]
 APPROVAL_STATUSES = ["Pending", "Approved", "Rejected", "Withdrawn"]

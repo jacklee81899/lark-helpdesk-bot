@@ -9,7 +9,7 @@ from helpdesk.config import F, S
 from test_engine import env, fields  # noqa: F401
 
 
-def _row(store, responder, requester="Bety Getachew"):
+def _row(store, responder, requester="Robin Hale"):
     return store.create_ticket({F["question"]: "please clear nb",
                                 F["requester_name"]: requester,
                                 F["first_responder"]: responder,
@@ -19,9 +19,9 @@ def _row(store, responder, requester="Bety Getachew"):
 
 def test_someone_outside_the_team_is_marked_other_team(env):
     eng, store, msg, advance, ask, _ = env
-    r = _row(store, "Nourma Sabagh")
+    r = _row(store, "Nora Field")
     eng.label_responders(store.all_tickets())
-    assert fields(store, r)[F["first_responder"]] == f"Nourma Sabagh ({eng.OTHER_TEAM})"
+    assert fields(store, r)[F["first_responder"]] == f"Nora Field ({eng.OTHER_TEAM})"
 
 
 def test_our_own_agents_are_left_alone(env):
@@ -39,9 +39,9 @@ def test_support_staff_are_left_alone(env):
 
 
 def test_the_requester_chasing_their_own_thread_is_not_an_answer(env):
-    """Bety replying 'still not cleared' must not satisfy the SLA."""
+    """A requester replying 'still not cleared' must not satisfy the SLA."""
     eng, store, msg, advance, ask, _ = env
-    r = _row(store, "Bety Getachew", requester="Bety Getachew")
+    r = _row(store, "Robin Hale", requester="Robin Hale")
     eng.label_responders(store.all_tickets())
     f = fields(store, r)
     assert not f.get(F["first_responder"])
@@ -50,7 +50,7 @@ def test_the_requester_chasing_their_own_thread_is_not_an_answer(env):
 
 def test_the_label_is_not_applied_twice(env):
     eng, store, msg, advance, ask, _ = env
-    r = _row(store, "Nourma Sabagh")
+    r = _row(store, "Nora Field")
     eng.label_responders(store.all_tickets())
     eng.label_responders(store.all_tickets())
     assert fields(store, r)[F["first_responder"]].count(eng.OTHER_TEAM) == 1
@@ -58,7 +58,7 @@ def test_the_label_is_not_applied_twice(env):
 
 def test_placeholders_are_not_mistaken_for_a_person(env):
     eng, store, msg, advance, ask, _ = env
-    r = store.create_ticket({F["question"]: "q", F["requester_name"]: "Bety Getachew",
+    r = store.create_ticket({F["question"]: "q", F["requester_name"]: "Robin Hale",
                              F["first_responder"]: eng.AWAITING,
                              F["status"]: S.PENDING, F["created_at"]: 1})
     eng.label_responders(store.all_tickets())
@@ -67,7 +67,7 @@ def test_placeholders_are_not_mistaken_for_a_person(env):
 
 def test_other_team_first_reply_gets_no_response_time(env):
     eng, store, msg, advance, ask, _ = env
-    r = _row(store, "Nourma Sabagh")
+    r = _row(store, "Nora Field")
     store.update_ticket(r["record_id"] if isinstance(r, dict) else r, {F["response_time"]: "1h 2m", F["work_response_time"]: "58m",
                             F["frt_sla_work"]: "Breached"})
     eng.label_responders(store.all_tickets())

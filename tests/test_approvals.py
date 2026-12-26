@@ -19,7 +19,7 @@ FORM = json.dumps([{"name": "Department", "value": "CFD"},
                    {"name": "Country", "value": "Vietnam"},
                    {"name": "Empty", "value": ""}])
 BA_FORM = json.dumps([{"name": "Request Type", "value": "Deactivation"},
-                      {"name": "CRM ID", "value": "2135116"}])
+                      {"name": "CRM ID", "value": "1000116"}])
 
 
 class FakeLark:
@@ -44,13 +44,13 @@ class FakeLark:
         return cid
 
     def user_name(self, oid):
-        return {"ou_gus": "Tom Hill"}.get(oid, "")
+        return {"ou_tim": "Tim Hall"}.get(oid, "")
 
     def add(self, code, name, to="ou_a1", topic="1", form=FORM, cc=False):
         t = self.clock["t"]
         self.tasks.setdefault((to, topic), []).append(
             {"definition_name": name, "process_code": code, "urls": {"pc": f"https://x/{code}"}})
-        inst = {"approval_name": name, "open_id": "ou_gus", "status": "PENDING",
+        inst = {"approval_name": name, "open_id": "ou_tim", "status": "PENDING",
                 "start_time": str(t - 60 * MIN), "form": form, "comment_list": [],
                 "task_list": [] if cc else [{"open_id": to, "start_time": str(t)}],
                 "timeline": [{"type": "CC", "create_time": str(t),
@@ -88,7 +88,7 @@ def test_new_approval_becomes_a_queued_ticket_with_a_card(ap):
     assert f[F["inquiry_type"]] == "Broker Back Office"
     assert f[F["approval_notice"]] == "Awaiting attention"
     assert "Country: Vietnam" in f[F["question"]] and "Empty" not in f[F["question"]]
-    assert f[F["requester_name"]] == "Tom Hill"
+    assert f[F["requester_name"]] == "Tim Hall"
     cards = [s for s in msg.sent if s[0] == "dm_card"]
     body = json.dumps(cards[-1][2])
     assert "Open in Approval" in body and "https://x/I1" in body
@@ -96,9 +96,9 @@ def test_new_approval_becomes_a_queued_ticket_with_a_card(ap):
     only(store)
 
 
-def test_cc_and_blackarrow_type(ap):
+def test_cc_and_partner_license_type(ap):
     eng, store, msg, advance, lark, sync = ap
-    lark.add("I2", "Blackarrow License Request", topic="17", form=BA_FORM, cc=True)
+    lark.add("I2", "Partner License Request", topic="17", form=BA_FORM, cc=True)
     lark.add("X", "Leave Request")    # another form: ignored
     sync.poll()
     f = only(store)["fields"]
@@ -196,7 +196,7 @@ def test_requester_comment_is_shown_not_counted(ap):
     lark.add("I7", "Showcase Account Application")
     sync.poll()
     lark.instances["I7"]["comment_list"].append(
-        {"id": "r1", "open_id": "ou_gus", "comment": "any update?", "create_time": str(now_ms())})
+        {"id": "r1", "open_id": "ou_tim", "comment": "any update?", "create_time": str(now_ms())})
     sync.poll()
     f = only(store)["fields"]
     assert "any update?" in f[F["follow_ups"]]

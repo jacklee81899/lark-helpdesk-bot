@@ -83,8 +83,8 @@ def test_closed_rows_are_reached_too(env):
 def test_a_row_from_another_workflow_gets_a_category(env):
     """Rows arriving with a status set never passed through adopt_unprocessed."""
     eng, store, msg, advance, ask, _ = env
-    row = store.create_ticket({F["question"]: "client has a negative balance on IB 959312",
-                               F["requester_name"]: "Bety Getachew",
+    row = store.create_ticket({F["question"]: "client has a negative balance on IB 100312",
+                               F["requester_name"]: "Robin Hale",
                                F["status"]: S.PENDING, F["created_at"]: 1})
     assert not fields(store, row).get(F["category"])
     eng.fill_blanks(store.all_tickets())

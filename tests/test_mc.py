@@ -63,13 +63,13 @@ def _row(open_id):
     return {"fields": {config.FIELDS["roster_agent"]: [{"id": open_id}]}}
 
 
-NAMES = {"ou_jack": "Alex Tan", "ou_jun": "Ben Lim",
-         "ou_kah": "Chris Wong", "ou_grace": "Grace Ho"}
+NAMES = {"ou_alex": "Alex Tan", "ou_ben": "Ben Lim",
+         "ou_chris": "Chris Wong", "ou_grace": "Grace Ho"}
 
 
 def test_mc_names_whoever_else_is_rostered_today():
-    store = FakeStore([_row("ou_jack"), _row("ou_jun"), _row("ou_kah")])
-    covering = roster.on_duty_today(store, NAMES.get, exclude_id="ou_jack")
+    store = FakeStore([_row("ou_alex"), _row("ou_ben"), _row("ou_chris")])
+    covering = roster.on_duty_today(store, NAMES.get, exclude_id="ou_alex")
     assert covering == ["Ben Lim", "Chris Wong"]      # and not Jack himself
     msg = roster.mc_message("Alex Tan", covering)
     assert msg == ("Alex Tan MC today, would appreciate "
@@ -77,8 +77,8 @@ def test_mc_names_whoever_else_is_rostered_today():
 
 
 def test_mc_leaves_out_excluded_people():
-    store = FakeStore([_row("ou_grace"), _row("ou_jun")])
-    assert roster.on_duty_today(store, NAMES.get, exclude_id="ou_jack") == ["Ben Lim"]
+    store = FakeStore([_row("ou_grace"), _row("ou_ben")])
+    assert roster.on_duty_today(store, NAMES.get, exclude_id="ou_alex") == ["Ben Lim"]
 
 
 def test_mc_falls_back_cleanly_when_the_roster_is_empty():
@@ -104,5 +104,5 @@ def test_one_name_reads_naturally():
 
 def test_people_on_leave_are_not_offered_as_cover():
     """Roster rows without a planned start are AL / MC / PH / OFF / REST."""
-    store = FakeStore([_row("ou_jun")])        # only Ben has a shift today
-    assert roster.on_duty_today(store, NAMES.get, exclude_id="ou_jack") == ["Ben Lim"]
+    store = FakeStore([_row("ou_ben")])        # only Ben has a shift today
+    assert roster.on_duty_today(store, NAMES.get, exclude_id="ou_alex") == ["Ben Lim"]

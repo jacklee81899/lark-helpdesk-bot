@@ -11,7 +11,7 @@ from test_engine import env, fields  # noqa: F401
 GROUP = "B-Broker B - EN - Trading Related"
 
 
-def _ask(eng, text, who="Bety Getachew", oid="ou_bety", group=GROUP, chat="oc_bd"):
+def _ask(eng, text, who="Robin Hale", oid="ou_robin", group=GROUP, chat="oc_bd"):
     return eng.new_inquiry(question=text, requester_id=oid, requester_name=who,
                            chat_id=chat, group_name=group, message_id="om_" + text[:8])
 
@@ -41,7 +41,7 @@ def test_a_different_person_still_gets_their_own_ticket(env):
     eng, store, msg, advance, ask, _ = env
     _ask(eng, "first question")
     advance(2)
-    _ask(eng, "different question", who="Lucia Amorim", oid="ou_lucia")
+    _ask(eng, "different question", who="Lucy Moore", oid="ou_lucy")
     assert len(store.open_tickets()) == 2
 
 
@@ -76,18 +76,18 @@ def test_a_teams_row_with_no_chat_id_folds_on_the_group_name(env):
     """Teams rows have no Lark chat id, so the group name is all there is."""
     eng, store, msg, advance, ask, _ = env
     first = eng.new_inquiry(question="please clear nb", source="Teams",
-                            requester_name="Bety Getachew", group_name=GROUP)
+                            requester_name="Robin Hale", group_name=GROUP)
     advance(2)
     again = eng.new_inquiry(question="Trading Support EN", source="Teams",
-                            requester_name="Bety Getachew", group_name=GROUP)
+                            requester_name="Robin Hale", group_name=GROUP)
     assert again["record_id"] == first["record_id"]
 
 
 def test_teams_rows_from_different_groups_stay_apart(env):
     eng, store, msg, advance, ask, _ = env
-    eng.new_inquiry(question="q1", source="Teams", requester_name="Bety Getachew",
+    eng.new_inquiry(question="q1", source="Teams", requester_name="Robin Hale",
                     group_name=GROUP)
     advance(2)
-    eng.new_inquiry(question="q2", source="Teams", requester_name="Bety Getachew",
-                    group_name="B-CG - EN - Trading Related")
+    eng.new_inquiry(question="q2", source="Teams", requester_name="Robin Hale",
+                    group_name="B-Broker G - EN - Trading Related")
     assert len(store.open_tickets()) == 2

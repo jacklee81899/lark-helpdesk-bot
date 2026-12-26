@@ -29,7 +29,7 @@ class FakeClient:
         return GRID
 
 
-AGENTS = {"Ben Lim": "ou_jun", "Chris Wong": "ou_kah", "danny goh": "ou_zy"}
+AGENTS = {"Ben Lim": "ou_ben", "Chris Wong": "ou_chris", "danny goh": "ou_danny"}
 
 
 def _sync(store, **kw):
@@ -44,7 +44,7 @@ def test_only_agents_in_the_agents_table_are_written():
     store = MemoryStore()
     out, _ = _sync(store)
     names = {r["fields"][F["roster_agent"]][0]["id"] for r in store._all("roster")}
-    assert names == {"ou_jun", "ou_kah"}
+    assert names == {"ou_ben", "ou_chris"}
     assert out["written"] == len(store._all("roster"))
 
 
@@ -75,7 +75,7 @@ def test_an_overnight_shift_ends_the_next_day():
     store = MemoryStore()
     _sync(store)
     shift = next(r["fields"] for r in store._all("roster")
-                 if r["fields"].get(F["roster_agent"])[0]["id"] == "ou_jun"
+                 if r["fields"].get(F["roster_agent"])[0]["id"] == "ou_ben"
                  and r["fields"].get(F["roster_code"]) == "Shift")
     assert shift[F["roster_end"]] - shift[F["roster_start"]] == 9 * 3600 * 1000
 

@@ -12,7 +12,7 @@ GROUP = "B-Broker B - EN - Trading Related"
 
 
 def _sales_question(store, text="client cannot withdraw", group=GROUP, when=1):
-    return store.create_ticket({F["question"]: text, F["requester_name"]: "Lucia Amorim",
+    return store.create_ticket({F["question"]: text, F["requester_name"]: "Lucy Moore",
                                 F["group_name"]: group, F["status"]: S.PENDING,
                                 F["created_at"]: when})
 
@@ -26,7 +26,7 @@ def _senior_message(store, text, who="Grace Ho", group=GROUP, when=2):
 def test_a_senior_answer_is_credited_to_the_open_ticket(env):
     eng, store, msg, advance, ask, _ = env
     q = _sales_question(store)
-    a = _senior_message(store, "Hi Lucia Amorim, thank you for your patience - cleared now.")
+    a = _senior_message(store, "Hi Lucy Moore, thank you for your patience - cleared now.")
     eng.tick()
 
     answered = fields(store, q)

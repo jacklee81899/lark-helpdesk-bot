@@ -7,29 +7,29 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from helpdesk.roster import match_agent, name_keys
 
-AGENTS = {"Danny Goh": "ou_zy", "Ben Lim": "ou_jun",
-          "Chris Wong": "ou_kah", "Alex Tan": "ou_jack"}
+AGENTS = {"Danny Goh": "ou_danny", "Ben Lim": "ou_ben",
+          "Chris Wong": "ou_chris", "Alex Tan": "ou_alex"}
 LOOKUP = {"".join(re.findall(r"[a-z]+", n.lower())): o for n, o in AGENTS.items()}
 
 
 def test_the_december_spelling_is_the_same_person():
-    assert match_agent("Goh Dan Ny", LOOKUP) == "ou_zy"
-    assert match_agent("DanNy Goh", LOOKUP) == "ou_zy"
+    assert match_agent("Goh Dan Ny", LOOKUP) == "ou_danny"
+    assert match_agent("DanNy Goh", LOOKUP) == "ou_danny"
 
 
 def test_spacing_and_case_do_not_matter():
     for spelling in ["danny goh", "DANNY  GOH", "Dan Ny Goh", "Goh  DanNy"]:
-        assert match_agent(spelling, LOOKUP) == "ou_zy", spelling
+        assert match_agent(spelling, LOOKUP) == "ou_danny", spelling
 
 
 def test_surname_first_works_for_everyone():
-    assert match_agent("Lim Ben", LOOKUP) == "ou_jun"
-    assert match_agent("Wong Chris", LOOKUP) == "ou_kah"
+    assert match_agent("Lim Ben", LOOKUP) == "ou_ben"
+    assert match_agent("Wong Chris", LOOKUP) == "ou_chris"
 
 
 def test_other_people_are_not_swept_up():
-    for stranger in ["Sam Teo", "Stephen Ye", "Marvin AungZP",
-                     "Jelly TanJE", "Zac ChayBH", "Ryan Koh"]:
+    for stranger in ["Sam Teo", "Steven Yu", "Martin AnyAB",
+                     "Jenny TanCD", "Zed ChanEF", "Ryan Koh"]:
         assert match_agent(stranger, LOOKUP) is None, stranger
 
 

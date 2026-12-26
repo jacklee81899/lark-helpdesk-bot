@@ -21,7 +21,7 @@ HOUR = 3600 * 1000
 def test_a_fresh_unmatched_row_is_kept(env):
     eng, store, *_ = env
     store.add_teams_reply({RF["thread_key"]: "[Teams-Reply] B-Broker B - EN",
-                           RF["responder"]: "Bety Getachew",
+                           RF["responder"]: "Robin Hale",
                            RF["reply_at"]: now_ms()})
     assert eng.drain_teams_replies() == []
     assert len(store.teams_replies()) == 1
@@ -30,7 +30,7 @@ def test_a_fresh_unmatched_row_is_kept(env):
 def test_an_old_row_with_no_thread_id_is_abandoned(env):
     eng, store, *_ = env
     store.add_teams_reply({RF["thread_key"]: "[Teams-Reply] B-Broker B - EN",
-                           RF["responder"]: "Bety Getachew",
+                           RF["responder"]: "Robin Hale",
                            RF["reply_at"]: now_ms() - 3 * HOUR})
     assert eng.drain_teams_replies() == []
     assert store.teams_replies() == []
@@ -56,8 +56,8 @@ def test_a_row_with_no_timestamp_is_never_abandoned(env):
 
 def test_the_cutoff_is_configurable(env):
     eng, store, *_ = env
-    store.add_teams_reply({RF["thread_key"]: "[Teams-Reply] B-CG - EN",
-                           RF["responder"]: "Bety Getachew",
+    store.add_teams_reply({RF["thread_key"]: "[Teams-Reply] B-Broker G - EN",
+                           RF["responder"]: "Robin Hale",
                            RF["reply_at"]: now_ms() - 3 * HOUR})
     original = config.REPLY_STALE_HOURS
     config.REPLY_STALE_HOURS = 24
